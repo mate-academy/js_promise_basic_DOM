@@ -5,9 +5,7 @@
 const promise1 = new Promise((resolve, reject) => {
   const logo = document.querySelector('.logo');
 
-  logo.addEventListener('click', () => {
-    resolve();
-  });
+  logo.addEventListener('click', resolve);
 });
 
 const promise2 = new Promise((resolve, reject) => {
