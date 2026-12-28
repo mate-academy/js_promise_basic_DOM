@@ -10,7 +10,7 @@ const promise1 = new Promise((resolve) => {
 
 const promise2 = new Promise((resolve, reject) => {
     setTimeout(() => {
-        reject();
+        reject(new Error('Promise was rejected!'));
     }, 3000);
 });
 
@@ -28,5 +28,5 @@ const onError = () => {
     document.body.appendChild(message);
 };
 
-promise1.then(onSuccess).catch(onError);
-promise2.then(onSuccess).catch(onError);
+promise1.then(onSuccess, onError);
+promise2.then(onSuccess, onError);
